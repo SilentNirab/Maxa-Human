@@ -3,7 +3,7 @@
 import React from "react";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { useActionModal } from "./ActionModalContext";
+import { Button } from "@/components/ui/button";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -82,8 +82,6 @@ function ScoreGaugeTicks({ percentage = 71 }: { percentage?: number }) {
 }
 
 export function TrustAndOverviewSection() {
-  const { openModal } = useActionModal();
-
   return (
     <>
       {/* 4-Column Trust Strip (289:25461) */}
@@ -154,11 +152,7 @@ export function TrustAndOverviewSection() {
                       Licensed by UAE Ministry of Health
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => openModal("whatsapp")}
-                    className="flex items-center gap-3.5 rounded-[16px] bg-[#f8f9fb] p-3.5 text-left transition-colors hover:bg-[#eef3fc] cursor-pointer"
-                  >
+                  <div className="flex items-center gap-3.5 rounded-[16px] bg-[#f8f9fb] p-3.5 text-left">
                     <div className="flex items-center">
                       {TEAM_AVATARS.map((src, i) => (
                         <img
@@ -179,7 +173,7 @@ export function TrustAndOverviewSection() {
                         On WhatsApp
                       </p>
                     </div>
-                  </button>
+                  </div>
                 </div>
               </motion.div>
 
@@ -319,17 +313,20 @@ export function TrustAndOverviewSection() {
                   care team.
                 </p>
               </div>
-              <a
+              <Button
                 href="#biomarkers"
-                className="inline-flex h-[56px] md:h-[60px] items-center justify-center gap-2 rounded-full bg-[#030405] pl-7 pr-6 text-[17px] md:text-[18px] font-medium text-white transition-all duration-200 hover:bg-[#1a1d21] hover:-translate-y-0.5"
+                variant="primary"
+                size="lg"
+                iconRight={
+                  <img
+                    src="/images/figma/e4b76628a07e4a68.svg"
+                    alt=""
+                    className="h-5 w-5"
+                  />
+                }
               >
-                <span>See all biomarkers</span>
-                <img
-                  src="/images/figma/e4b76628a07e4a68.svg"
-                  alt=""
-                  className="h-5 w-5"
-                />
-              </a>
+                See all biomarkers
+              </Button>
             </motion.div>
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-8 lg:gap-6 justify-items-center">

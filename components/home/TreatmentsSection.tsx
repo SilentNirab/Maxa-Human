@@ -3,7 +3,7 @@
 import React, { useRef, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Play, Star } from "lucide-react";
-import { useActionModal } from "./ActionModalContext";
+import { Button } from "@/components/ui/button";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -65,7 +65,6 @@ const TESTIMONIALS = [
 ];
 
 export function TreatmentsSection() {
-  const { openModal } = useActionModal();
   const stepsScrollRef = useRef<HTMLDivElement>(null);
   const [stepProgress, setStepProgress] = useState(0);
 
@@ -189,30 +188,34 @@ export function TreatmentsSection() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-4">
-                  <button
+                  <Button
                     type="button"
-                    onClick={() => openModal("book", "Peptide Therapy")}
-                    className="inline-flex h-[56px] md:h-[60px] items-center justify-center gap-2 rounded-full bg-[#030405] pl-7 pr-6 text-[17px] md:text-[18px] font-medium text-white transition-all duration-200 hover:bg-[#1a1d21] hover:-translate-y-0.5 cursor-pointer"
+                    variant="primary"
+                    size="lg"
+                    iconRight={
+                      <img
+                        src="/images/figma/e4b76628a07e4a68.svg"
+                        alt=""
+                        className="h-5 w-5"
+                      />
+                    }
                   >
-                    <span>Explore Peptide Therapy</span>
-                    <img
-                      src="/images/figma/e4b76628a07e4a68.svg"
-                      alt=""
-                      className="h-5 w-5"
-                    />
-                  </button>
-                  <button
+                    Explore Peptide Therapy
+                  </Button>
+                  <Button
                     type="button"
-                    onClick={() => openModal("quiz", "Peptide Intake Quiz")}
-                    className="inline-flex h-[56px] md:h-[60px] items-center justify-center gap-2 rounded-full bg-white border-2 border-[#1e66c8] pl-7 pr-6 text-[17px] md:text-[18px] font-medium text-[#030405] transition-all duration-200 hover:bg-[#eef3fc] hover:-translate-y-0.5 cursor-pointer"
+                    variant="gradient"
+                    size="lg"
+                    iconRight={
+                      <img
+                        src="/images/figma/0ead6cc5287e427d.svg"
+                        alt=""
+                        className="h-5 w-5"
+                      />
+                    }
                   >
-                    <span>Start Quiz</span>
-                    <img
-                      src="/images/figma/0ead6cc5287e427d.svg"
-                      alt=""
-                      className="h-5 w-5"
-                    />
-                  </button>
+                    Start Quiz
+                  </Button>
                 </div>
               </div>
 
@@ -231,18 +234,21 @@ export function TreatmentsSection() {
                     Your doctor decides if a combined plan is right for you
                   </p>
                 </div>
-                <button
+                <Button
                   type="button"
-                  onClick={() => openModal("quiz", "KPV Combined Plan")}
-                  className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-[#030405]/5 px-4 text-[14px] md:text-[16px] font-medium text-[#030405] hover:bg-[#030405]/10 transition-colors cursor-pointer"
+                  variant="secondary"
+                  size="sm"
+                  className="shrink-0"
+                  iconRight={
+                    <img
+                      src="/images/figma/c5007ba33c183d78.svg"
+                      alt=""
+                      className="h-[18px] w-[18px]"
+                    />
+                  }
                 >
-                  <span>Find Out</span>
-                  <img
-                    src="/images/figma/c5007ba33c183d78.svg"
-                    alt=""
-                    className="h-4 w-4"
-                  />
-                </button>
+                  Find Out
+                </Button>
               </div>
             </motion.div>
 
@@ -389,39 +395,40 @@ export function TreatmentsSection() {
                   </div>
 
                   <div className="flex flex-col sm:flex-row items-stretch gap-3 w-full">
-                    <button
+                    <Button
                       type="button"
-                      onClick={() => openModal("book", item.name)}
-                      className="flex-1 inline-flex h-[56px] items-center justify-center gap-2 rounded-full bg-[#030405] px-6 text-[17px] font-medium text-white transition-all duration-200 hover:bg-[#1a1d21] cursor-pointer"
+                      variant="primary"
+                      size="lg"
+                      className="flex-1"
+                      iconRight={
+                        <img
+                          src="/images/figma/e4b76628a07e4a68.svg"
+                          alt=""
+                          className="h-5 w-5"
+                        />
+                      }
                     >
-                      <span>Get started</span>
-                      <img
-                        src="/images/figma/e4b76628a07e4a68.svg"
-                        alt=""
-                        className="h-5 w-5"
-                      />
-                    </button>
-                    <button
+                      Get started
+                    </Button>
+                    <Button
                       type="button"
-                      onClick={() => openModal("quiz", `${item.name} Quiz`)}
-                      className="inline-flex h-[56px] items-center justify-center gap-2 rounded-full bg-white border-2 border-[#1e66c8] px-6 text-[17px] font-medium text-[#030405] transition-all duration-200 hover:bg-[#eef3fc] cursor-pointer"
+                      variant="gradient"
+                      size="lg"
+                      iconRight={
+                        <img
+                          src="/images/figma/0ead6cc5287e427d.svg"
+                          alt=""
+                          className="h-5 w-5"
+                        />
+                      }
                     >
-                      <span>Start Quiz</span>
-                      <img
-                        src="/images/figma/0ead6cc5287e427d.svg"
-                        alt=""
-                        className="h-5 w-5"
-                      />
-                    </button>
+                      Start Quiz
+                    </Button>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => openModal("safety")}
-                    className="text-[14px] text-[#030405]/50 hover:text-[#030405] underline underline-offset-4 transition-colors cursor-pointer"
-                  >
+                  <p className="text-[14px] text-[#030405]/50">
                     Important safety information
-                  </button>
+                  </p>
                 </div>
               </motion.div>
             ))}
@@ -526,13 +533,12 @@ export function TreatmentsSection() {
                       </p>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => openModal("book", "Advanced Package")}
-                    className="shrink-0 rounded-full bg-white px-4 py-2.5 text-[14px] font-medium text-[#030405] hover:bg-white/90 cursor-pointer"
+                  <a
+                    href="#packages"
+                    className="shrink-0 rounded-full bg-white px-4 py-2.5 text-[14px] font-medium text-[#030405] hover:bg-white/90"
                   >
                     Book now
-                  </button>
+                  </a>
                 </div>
               </div>
               <div className="flex flex-col gap-2">
@@ -705,7 +711,6 @@ export function TreatmentsSection() {
 }
 
 export function TestimonialsSection() {
-  const { openModal } = useActionModal();
   const reviewsScrollRef = useRef<HTMLDivElement>(null);
   const [reviewProgress, setReviewProgress] = useState(0);
 
@@ -801,7 +806,6 @@ export function TestimonialsSection() {
                   <button
                     type="button"
                     aria-label={`Play story from ${t.name}`}
-                    onClick={() => openModal("score", `Member Story · ${t.name}`)}
                     className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 backdrop-blur-md text-white hover:bg-white/25 transition-colors cursor-pointer"
                   >
                     <Play className="h-5 w-5 fill-white" />

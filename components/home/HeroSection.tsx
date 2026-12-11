@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "motion/react";
-import { useActionModal } from "./ActionModalContext";
+import { Button } from "@/components/ui/button";
 
 const HERO_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -13,30 +13,20 @@ const FLOATING_CHECKS = [
 ];
 
 export function HeroSection() {
-  const { openModal } = useActionModal();
-
   return (
     <section className="relative w-full overflow-hidden bg-[#030405] text-white pt-24 md:pt-28 pb-12 lg:pb-16 min-h-[820px] xl:min-h-[960px] flex flex-col justify-between">
       {/* Background Photo & Clinical Navy/Black Gradients */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <img
-          src="/images/figma/e4a0116fe222de1c.png"
+          src="/images/hero-bg.jpg"
           alt="At-home healthcare consultation"
-          className="h-full w-full object-cover object-center opacity-85"
+          className="h-full w-full object-cover object-center"
         />
-        {/* Left dark gradient for headline legibility */}
-        <div className="absolute inset-y-0 left-0 w-full lg:w-[55%] bg-gradient-to-r from-[#030405] via-[#030405]/80 to-transparent" />
-        {/* Deep clinical navy ambient glow */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 65% 75% at 72% 45%, rgba(18, 89, 176, 0.22), rgba(3, 4, 5, 0.65) 75%)",
-          }}
-        />
+        {/* Subtle left vignette for crisp headline contrast */}
+        <div className="absolute inset-y-0 left-0 w-full lg:w-[48%] bg-gradient-to-r from-[#030405]/75 via-[#030405]/30 to-transparent" />
         {/* Top and right edge vignettes */}
-        <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#030405]/90 to-transparent" />
-        <div className="absolute inset-y-0 right-0 w-48 bg-gradient-to-l from-[#030405] to-transparent hidden xl:block" />
+        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#030405]/70 to-transparent" />
+        <div className="absolute inset-y-0 right-0 w-36 bg-gradient-to-l from-[#030405]/60 to-transparent hidden xl:block" />
       </div>
 
       {/* Main Hero Grid */}
@@ -86,24 +76,23 @@ export function HeroSection() {
               transition={{ duration: 0.65, delay: 0.24, ease: HERO_EASE }}
               className="flex flex-wrap items-center gap-4 pt-2"
             >
-              <button
-                type="button"
-                onClick={() => openModal("book", "Home Blood Test")}
-                className="inline-flex h-[56px] md:h-[60px] items-center justify-center gap-2 rounded-full bg-white pl-7 pr-6 text-[16px] md:text-[18px] font-medium text-[#030405] transition-all duration-200 hover:bg-white/90 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+              <Button
+                href="#packages"
+                variant="white"
+                size="lg"
+                iconRight={
+                  <img
+                    src="/images/figma/0ead6cc5287e427d.svg"
+                    alt=""
+                    className="h-5 w-5"
+                  />
+                }
               >
-                <span>Book your blood test</span>
-                <img
-                  src="/images/figma/0ead6cc5287e427d.svg"
-                  alt=""
-                  className="h-5 w-5"
-                />
-              </button>
-              <a
-                href="#treatments"
-                className="inline-flex h-[56px] md:h-[60px] items-center justify-center rounded-full bg-white/10 backdrop-blur-md px-7 text-[16px] md:text-[18px] font-medium text-white transition-all duration-200 hover:bg-white/20 hover:-translate-y-0.5"
-              >
+                Book your blood test
+              </Button>
+              <Button href="#treatments" variant="glass" size="lg">
                 Explore treatments
-              </a>
+              </Button>
             </motion.div>
           </div>
 

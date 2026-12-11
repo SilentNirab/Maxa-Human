@@ -1,52 +1,59 @@
 @import "tailwindcss";
 
 :root {
-  /* Core Surfaces */
+  /* Surface & Background Tokens */
+  --surface-page: #ffffff;
   --bg-white: #ffffff;
   --bg-section: #f6f6f6;
   --bg-card: #f4f4f4;
+  --bg-dark: #0f1115;
   --bg-black: #030405;
-  --bg-chip: #030405;
-  --bg-overlay: #030405;
   --bg-brand: #1259b0;
   --bg-brand-tint: #eef3fc;
-  --bg-divider: #d9d9d9;
+  --bg-navy: #0d376a;
+  --bg-accent: #9eccff;
+  --bg-chip: #030405;
+  --bg-overlay: #030405;
   --bg-glass: rgba(255, 255, 255, 0.1);
-  --neutral-1000-black: #01070d;
+  --bg-divider: #d9d9d9;
 
-  /* Text */
+  /* Text Tokens */
   --text-heading: #030405;
   --text-body: #030405;
   --text-muted: rgba(3, 4, 5, 0.5);
   --text-white: #ffffff;
   --text-white-body: rgba(255, 255, 255, 0.7);
+  --text-inverse: #ffffff;
   --text-brand: #1259b0;
+  --text-accent: #9eccff;
 
-  /* Borders */
-  --border-default: #030405;
-  --border-subtle: rgba(3, 4, 5, 0.1);
+  /* Border & Icon Tokens */
+  --border-default: rgba(3, 4, 5, 0.1);
+  --border-strong: #030405;
   --border-on-dark: rgba(255, 255, 255, 0.16);
   --border-brand: #1259b0;
-  --border-brand-accent: #1e66c8;
+  --border-gradient-accent: #1e66c8;
+  --icon-full-black: #030405;
 
-  /* System Semantic Tokens */
+  /* System Status Tokens */
   --system-success: #12b86b;
   --system-success-bg: #e3f6ec;
-  --system-danger: #d93d30;
-  --system-danger-bg: #fbe5e3;
   --system-warning: #c7811f;
   --system-warning-bg: #fbf0e0;
+  --system-danger: #d93d30;
+  --system-danger-bg: #fbe5e3;
   --system-rating: #fa762a;
+  --system-safety: #ffb89e;
 
   /* Radii */
   --radius-card: 24px;
   --radius-card-lg: 32px;
-  --radius-pill: 9999px;
+  --radius-pill: 100px;
   --radius-chip: 40px;
   --radius-tile: 12px;
 
   /* App Defaults */
-  --background: var(--bg-white);
+  --background: var(--surface-page);
   --foreground: var(--text-heading);
 }
 
@@ -55,8 +62,11 @@
   --color-foreground: var(--foreground);
   --color-brand: var(--bg-brand);
   --color-brand-tint: var(--bg-brand-tint);
+  --color-navy: var(--bg-navy);
+  --color-accent: var(--bg-accent);
   --color-surface-section: var(--bg-section);
   --color-surface-card: var(--bg-card);
+  --color-surface-dark: var(--bg-dark);
   --color-surface-black: var(--bg-black);
   --color-muted: var(--text-muted);
   --color-success: var(--system-success);
@@ -66,7 +76,8 @@
   --color-warning: var(--system-warning);
   --color-warning-bg: var(--system-warning-bg);
   --color-rating: var(--system-rating);
-  --font-sans: var(--font-inter), "Inter Display", "Inter", system-ui, sans-serif;
+  --color-safety: var(--system-safety);
+  --font-sans: var(--font-inter-display), "Inter Display", "Inter", system-ui, sans-serif;
 }
 
 html {
@@ -74,7 +85,7 @@ html {
 }
 
 body {
-  background: var(--bg-white);
+  background: var(--surface-page);
   color: var(--text-heading);
   font-family: var(--font-sans);
   overflow-x: clip;

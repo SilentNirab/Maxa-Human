@@ -3,13 +3,13 @@
 import React, { useState } from "react";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { useActionModal } from "./ActionModalContext";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -201,7 +201,6 @@ const FAQS = [
 ];
 
 export function PackagesAndScoreSection() {
-  const { openModal } = useActionModal();
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
   const [scoreTab, setScoreTab] = useState<"today" | "plan">("today");
 
@@ -346,22 +345,21 @@ export function PackagesAndScoreSection() {
                       </p>
                     </div>
 
-                    <button
+                    <Button
                       type="button"
-                      onClick={() => openModal("book", `${pkg.name} Plan`)}
-                      className={`inline-flex h-[56px] md:h-[60px] w-full items-center justify-center gap-2 rounded-full px-6 text-[17px] md:text-[18px] font-medium transition-all duration-200 cursor-pointer ${
-                        pkg.featured
-                          ? "bg-white text-[#030405] hover:bg-white/90"
-                          : "bg-[#030405]/5 text-[#030405] hover:bg-[#030405]/10"
-                      }`}
+                      variant={pkg.featured ? "white" : "secondary"}
+                      size="lg"
+                      className="w-full"
+                      iconRight={
+                        <img
+                          src="/images/figma/0ead6cc5287e427d.svg"
+                          alt=""
+                          className="h-5 w-5"
+                        />
+                      }
                     >
-                      <span>{pkg.cta}</span>
-                      <img
-                        src="/images/figma/0ead6cc5287e427d.svg"
-                        alt=""
-                        className="h-5 w-5"
-                      />
-                    </button>
+                      {pkg.cta}
+                    </Button>
                   </div>
 
                   <ul className="relative z-10 flex flex-col gap-4 pt-2">
@@ -420,18 +418,20 @@ export function PackagesAndScoreSection() {
               </h2>
             </div>
 
-            <button
+            <Button
               type="button"
-              onClick={() => openModal("score")}
-              className="inline-flex h-[56px] md:h-[60px] items-center justify-center gap-2 rounded-full bg-white pl-7 pr-6 text-[17px] md:text-[18px] font-medium text-[#030405] transition-all duration-200 hover:bg-white/90 hover:-translate-y-0.5 cursor-pointer"
+              variant="white"
+              size="lg"
+              iconRight={
+                <img
+                  src="/images/figma/0ead6cc5287e427d.svg"
+                  alt=""
+                  className="h-5 w-5"
+                />
+              }
             >
-              <span>Get my free score</span>
-              <img
-                src="/images/figma/0ead6cc5287e427d.svg"
-                alt=""
-                className="h-5 w-5"
-              />
-            </button>
+              Get my free score
+            </Button>
           </motion.div>
 
           {/* 2-Card Dashboard Preview */}
@@ -518,14 +518,12 @@ export function PackagesAndScoreSection() {
                         className="h-[18px] w-[18px]"
                       />
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => openModal("score")}
-                      aria-label="Explore biological age"
-                      className="flex h-11 w-11 items-center justify-center rounded-full bg-[#030405] text-white cursor-pointer"
+                    <span
+                      aria-label="Biological age"
+                      className="flex h-11 w-11 items-center justify-center rounded-full bg-[#030405] text-white"
                     >
                       <ArrowUpRight className="h-5 w-5" />
-                    </button>
+                    </span>
                   </div>
                   <div className="flex items-end justify-between">
                     <p className="text-[16px] font-medium leading-[1.4]">
@@ -551,14 +549,12 @@ export function PackagesAndScoreSection() {
                         className="h-[18px] w-[18px]"
                       />
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => openModal("score")}
-                      aria-label="Explore your potential"
-                      className="flex h-11 w-11 items-center justify-center rounded-full bg-[#030405] text-white cursor-pointer"
+                    <span
+                      aria-label="Your potential"
+                      className="flex h-11 w-11 items-center justify-center rounded-full bg-[#030405] text-white"
                     >
                       <ArrowUpRight className="h-5 w-5" />
-                    </button>
+                    </span>
                   </div>
                   <div className="flex items-end justify-between">
                     <p className="text-[16px] font-medium leading-[1.4]">
@@ -702,17 +698,21 @@ export function BiomarkersSection() {
             </h2>
           </div>
 
-          <a
+          <Button
             href="#packages"
-            className="inline-flex w-fit h-[56px] md:h-[60px] items-center justify-center gap-2 rounded-full bg-[#030405] pl-7 pr-6 text-[17px] md:text-[18px] font-medium text-white transition-all duration-200 hover:bg-[#1a1d21] hover:-translate-y-0.5"
+            variant="primary"
+            size="lg"
+            className="w-fit"
+            iconRight={
+              <img
+                src="/images/figma/e4b76628a07e4a68.svg"
+                alt=""
+                className="h-5 w-5"
+              />
+            }
           >
-            <span>See all biomarkers</span>
-            <img
-              src="/images/figma/e4b76628a07e4a68.svg"
-              alt=""
-              className="h-5 w-5"
-            />
-          </a>
+            See all biomarkers
+          </Button>
         </div>
 
         {/* 6 Biomarker Cards */}
@@ -774,8 +774,6 @@ export function BiomarkersSection() {
 }
 
 export function LearnFaqAndFooter() {
-  const { openModal } = useActionModal();
-
   return (
     <>
       {/* FAQ Section (289:26632) */}
@@ -806,18 +804,20 @@ export function LearnFaqAndFooter() {
                 Can&apos;t find what you need? Our medical team replies on
                 WhatsApp, usually within minutes.
               </p>
-              <button
+              <Button
                 type="button"
-                onClick={() => openModal("whatsapp")}
-                className="inline-flex h-[56px] md:h-[60px] items-center justify-center gap-2 rounded-full bg-[#030405] pl-7 pr-6 text-[17px] md:text-[18px] font-medium text-white transition-all duration-200 hover:bg-[#1a1d21] hover:-translate-y-0.5 cursor-pointer"
+                variant="primary"
+                size="lg"
+                iconRight={
+                  <img
+                    src="/images/figma/e4b76628a07e4a68.svg"
+                    alt=""
+                    className="h-5 w-5"
+                  />
+                }
               >
-                <span>Chat on WhatsApp</span>
-                <img
-                  src="/images/figma/e4b76628a07e4a68.svg"
-                  alt=""
-                  className="h-5 w-5"
-                />
-              </button>
+                Chat on WhatsApp
+              </Button>
             </motion.div>
 
             {/* Right Accordion */}
@@ -850,30 +850,34 @@ export function LearnFaqAndFooter() {
               <span className="block text-white/70">finally clear.</span>
             </h2>
             <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => openModal("book", "Home Blood Test")}
-                className="inline-flex h-[56px] md:h-[60px] items-center justify-center gap-2 rounded-full bg-white pl-7 pr-6 text-[17px] md:text-[18px] font-medium text-[#030405] transition-all duration-200 hover:bg-white/90 cursor-pointer"
+              <Button
+                href="#packages"
+                variant="white"
+                size="lg"
+                iconRight={
+                  <img
+                    src="/images/figma/0ead6cc5287e427d.svg"
+                    alt=""
+                    className="h-5 w-5"
+                  />
+                }
               >
-                <span>Book your blood test</span>
-                <img
-                  src="/images/figma/0ead6cc5287e427d.svg"
-                  alt=""
-                  className="h-5 w-5"
-                />
-              </button>
-              <button
+                Book your blood test
+              </Button>
+              <Button
                 type="button"
-                onClick={() => openModal("whatsapp")}
-                className="inline-flex h-[56px] md:h-[60px] items-center justify-center gap-2 rounded-full bg-white/10 pl-7 pr-6 text-[17px] md:text-[18px] font-medium text-white transition-all duration-200 hover:bg-white/20 cursor-pointer"
+                variant="glass"
+                size="lg"
+                iconRight={
+                  <img
+                    src="/images/figma/e4b76628a07e4a68.svg"
+                    alt=""
+                    className="h-5 w-5"
+                  />
+                }
               >
-                <span>Chat on WhatsApp</span>
-                <img
-                  src="/images/figma/e4b76628a07e4a68.svg"
-                  alt=""
-                  className="h-5 w-5"
-                />
-              </button>
+                Chat on WhatsApp
+              </Button>
             </div>
           </div>
 
@@ -963,24 +967,12 @@ export function LearnFaqAndFooter() {
                 Medical team
               </a>
               <span className="text-white/70">Careers</span>
-              <button
-                type="button"
-                onClick={() => openModal("whatsapp")}
-                className="text-left text-white/70 hover:text-white transition-colors cursor-pointer"
-              >
-                Contact
-              </button>
+              <span className="text-white/70">Contact</span>
             </div>
 
             <div className="lg:col-span-2 flex flex-col gap-3.5 text-[17px] md:text-[18px]">
               <p className="font-medium text-white">Contact</p>
-              <button
-                type="button"
-                onClick={() => openModal("whatsapp")}
-                className="text-left text-white/70 hover:text-white transition-colors cursor-pointer"
-              >
-                WhatsApp
-              </button>
+              <span className="text-white/70">WhatsApp</span>
               <a
                 href="mailto:hello@maxahuman.com"
                 className="text-white/70 hover:text-white transition-colors"
@@ -995,29 +987,17 @@ export function LearnFaqAndFooter() {
           <div className="border-t border-white/15 pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[15px] md:text-[16px] text-white/70">
             <p>© 2026 Maxa Human. UAE MOH Licence No. XXXXXX</p>
             <div className="flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={() => openModal("safety")}
-                className="hover:text-white transition-colors cursor-pointer"
-              >
+              <a href="#faq" className="hover:text-white transition-colors">
                 Privacy Policy
-              </button>
+              </a>
               <span>·</span>
-              <button
-                type="button"
-                onClick={() => openModal("safety")}
-                className="hover:text-white transition-colors cursor-pointer"
-              >
+              <a href="#faq" className="hover:text-white transition-colors">
                 Terms of Service
-              </button>
+              </a>
               <span>·</span>
-              <button
-                type="button"
-                onClick={() => openModal("safety")}
-                className="hover:text-white transition-colors cursor-pointer"
-              >
+              <a href="#faq" className="hover:text-white transition-colors">
                 Refund Policy
-              </button>
+              </a>
             </div>
           </div>
         </div>
