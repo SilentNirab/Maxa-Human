@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { label: "Blood Tests", href: "#packages" },
-  { label: "Peptides Plus", href: "#treatments" },
+  { label: "Peptides Plus", href: "/treatments/bpc-157" },
   { label: "Health Score", href: "#health-score" },
   { label: "Learn", href: "#biomarkers" },
   { label: "How it works", href: "#how-it-works" },
@@ -47,12 +47,12 @@ export function Header() {
           <a
             href="#packages"
             aria-label="Blood test membership AED 179"
-            className="inline-flex h-8 items-center justify-center rounded-full bg-[#030405] px-3 text-white transition-transform duration-200 hover:scale-105 active:scale-95"
+            className="group inline-flex h-8 items-center justify-center rounded-full bg-[#030405] px-3 text-white transition-colors duration-300 hover:bg-[#1a1d21]"
           >
             <img
               src="/images/figma/0ef3834d3890da72.svg"
               alt=""
-              className="h-5 w-5"
+              className="h-5 w-5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5"
             />
           </a>
         </div>
@@ -85,9 +85,13 @@ export function Header() {
               <a
                 key={item.href}
                 href={item.href}
-                className="text-white/90 hover:text-white transition-colors whitespace-nowrap"
+                className="group relative py-1 text-white/85 hover:text-white transition-colors duration-300 whitespace-nowrap"
               >
-                {item.label}
+                <span>{item.label}</span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left scale-x-0 bg-white/90 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+                />
               </a>
             ))}
           </nav>
@@ -96,8 +100,8 @@ export function Header() {
           <div className="flex items-center gap-3">
             <Button
               variant="glass"
-              size="md"
-              className="hidden sm:inline-flex text-[16px] font-medium"
+              size="sm"
+              className="hidden sm:inline-flex"
             >
               Log in
             </Button>

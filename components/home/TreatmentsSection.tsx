@@ -64,26 +64,93 @@ const TESTIMONIALS = [
   },
 ];
 
-export function TreatmentsSection() {
-  const stepsScrollRef = useRef<HTMLDivElement>(null);
-  const [stepProgress, setStepProgress] = useState(0);
+function useHorizontalSlider(defaultStep: number) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
 
-  const scrollTrack = (
-    ref: React.RefObject<HTMLDivElement | null>,
-    dir: "prev" | "next",
-    setProgress: (val: number) => void
-  ) => {
+  const syncProgress = () => {
     const el = ref.current;
     if (!el) return;
-    const delta = dir === "next" ? 590 : -590;
-    el.scrollBy({ left: delta, behavior: "smooth" });
-    setTimeout(() => {
-      const max = el.scrollWidth - el.clientWidth;
-      if (max > 0) {
-        setProgress(Math.min(1, Math.max(0, el.scrollLeft / max)));
-      }
-    }, 350);
+    const max = el.scrollWidth - el.clientWidth;
+    if (max > 0) {
+      setProgress(Math.min(1, Math.max(0, el.scrollLeft / max)));
+    }
   };
+
+  const scrollByCard = (dir: "prev" | "next") => {
+    const el = ref.current;
+    if (!el) return;
+    const firstCard = el.firstElementChild as HTMLElement | null;
+    const step = firstCard ? firstCard.offsetWidth + 24 : defaultStep;
+    el.scrollBy({ left: dir === "next" ? step : -step, behavior: "smooth" });
+  };
+
+  const onMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    const el = ref.current;
+    if (!el) return;
+
+    const startX = e.pageX;
+    const startScrollLeft = el.scrollLeft;
+    let lastX = e.pageX;
+    let lastTime = performance.now();
+    let velocity = 0;
+    let dragged = false;
+
+    const onMouseMove = (moveEvent: MouseEvent) => {
+      const dx = moveEvent.pageX - startX;
+      if (!dragged && Math.abs(dx) > 4) {
+        dragged = true;
+        setIsDragging(true);
+      }
+      if (dragged) {
+        const now = performance.now();
+        const dt = Math.max(1, now - lastTime);
+        velocity = (moveEvent.pageX - lastX) / dt;
+        lastX = moveEvent.pageX;
+        lastTime = now;
+        el.scrollLeft = startScrollLeft - dx;
+      }
+    };
+
+    const onMouseUp = () => {
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("mouseup", onMouseUp);
+      if (dragged) {
+        setIsDragging(false);
+        const momentum = Math.max(-420, Math.min(420, -velocity * 180));
+        if (Math.abs(momentum) > 20) {
+          el.scrollBy({ left: momentum, behavior: "smooth" });
+        }
+      }
+    };
+
+    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("mouseup", onMouseUp);
+  };
+
+  return {
+    ref,
+    progress,
+    isDragging,
+    scrollByCard,
+    trackProps: {
+      onScroll: syncProgress,
+      onMouseDown,
+      onDragStart: (e: React.DragEvent<HTMLDivElement>) => e.preventDefault(),
+    },
+  };
+}
+
+export function TreatmentsSection() {
+  const {
+    ref: stepsScrollRef,
+    progress: stepProgress,
+    isDragging: isStepsDragging,
+    scrollByCard: scrollSteps,
+    trackProps: stepsTrackProps,
+  } = useHorizontalSlider(594);
 
   return (
     <>
@@ -93,14 +160,14 @@ export function TreatmentsSection() {
         className="w-full bg-[#f6f6f6] py-20 md:py-32 xl:py-40"
       >
         <div className="mx-auto max-w-[1760px] px-5 md:px-10 xl:px-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-16 items-center">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-12 xl:gap-16">
             {/* Left Copy & Actions */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.65, ease: EASE }}
-              className="lg:col-span-6 flex flex-col items-start gap-10 xl:gap-14"
+              className="flex-1 max-w-[751px] flex flex-col items-start gap-12 xl:gap-[64px]"
             >
               <div className="flex flex-col gap-7">
                 {/* Rating Badge */}
@@ -189,7 +256,7 @@ export function TreatmentsSection() {
 
                 <div className="flex flex-wrap items-center gap-4">
                   <Button
-                    type="button"
+                    href="/treatments/bpc-157"
                     variant="primary"
                     size="lg"
                     iconRight={
@@ -203,7 +270,7 @@ export function TreatmentsSection() {
                     Explore Peptide Therapy
                   </Button>
                   <Button
-                    type="button"
+                    href="/treatments/bpc-157"
                     variant="gradient"
                     size="lg"
                     iconRight={
@@ -235,7 +302,7 @@ export function TreatmentsSection() {
                   </p>
                 </div>
                 <Button
-                  type="button"
+                  href="/treatments/bpc-157"
                   variant="secondary"
                   size="sm"
                   className="shrink-0"
@@ -258,7 +325,7 @@ export function TreatmentsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.75, delay: 0.1, ease: EASE }}
-              className="lg:col-span-6 flex justify-center lg:justify-end"
+              className="w-full lg:w-[540px] xl:w-[650px] shrink-0 flex justify-center lg:justify-end"
             >
               <div className="relative h-[520px] sm:h-[640px] xl:h-[727px] w-full max-w-[650px] overflow-hidden rounded-[32px] bg-[#e9eff8]">
                 <img
@@ -266,8 +333,11 @@ export function TreatmentsSection() {
                   alt="Maxa Human peptide vial"
                   className="h-full w-full object-cover"
                 />
+                {/* Bottom soft light fade overlay (373:2854) */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[280px] bg-gradient-to-b from-[#fafafa]/0 to-[#fafafa]/80 to-[65%]" />
+
                 {/* Top-left notched badge */}
-                <div className="absolute left-0 top-0 inline-flex items-center gap-2 rounded-br-[22px] bg-white px-5 py-2.5">
+                <div className="absolute left-0 top-0 z-10 inline-flex items-center gap-2 rounded-br-[22px] bg-white px-5 py-2">
                   <img
                     src="/images/figma/07d959678eea5813.svg"
                     alt=""
@@ -279,7 +349,7 @@ export function TreatmentsSection() {
                 </div>
 
                 {/* Bottom white journey card */}
-                <div className="absolute inset-x-4 sm:inset-x-6 bottom-5 rounded-[24px] bg-white p-5 shadow-[0_12px_32px_rgba(0,0,0,0.08)] flex flex-col gap-5">
+                <div className="absolute inset-x-4 sm:inset-x-6 bottom-5 z-10 rounded-[24px] bg-white p-5 shadow-[0_12px_32px_rgba(0,0,0,0.08)] flex flex-col gap-5">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-[17px] md:text-[18px] font-medium text-[#030405]">
                       Your treatment journey
@@ -360,14 +430,14 @@ export function TreatmentsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: "some" }}
                 transition={{ duration: 0.6, delay: idx * 0.08, ease: EASE }}
-                className="group rounded-[24px] bg-white p-3 pb-6 flex flex-col gap-7 transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(3,4,5,0.06)]"
+                className="rounded-[24px] bg-white p-3 pb-6 flex flex-col gap-7"
               >
                 {/* Visual Header */}
-                <div className="relative h-[320px] sm:h-[360px] xl:h-[380px] w-full overflow-hidden rounded-[20px] bg-[#eef3fc]">
+                <div className="group/img relative h-[320px] sm:h-[360px] xl:h-[380px] w-full overflow-hidden rounded-[20px] bg-[#eef3fc]">
                   <img
                     src={item.image}
                     alt={item.name}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover/img:scale-105"
                   />
                   <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-b from-transparent to-[#fafafa]/85" />
                   <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-sm pl-3 pr-3.5 py-1.5">
@@ -384,8 +454,8 @@ export function TreatmentsSection() {
                 </div>
 
                 {/* Card Content */}
-                <div className="px-4 flex flex-col items-center gap-6">
-                  <div className="text-center flex flex-col gap-1.5">
+                <div className="px-5 pt-3 flex flex-col items-center gap-6">
+                  <div className="text-center flex flex-col gap-2">
                     <h3 className="text-[28px] md:text-[36px] font-medium leading-[1.2] tracking-[-1px] text-[#030405]">
                       {item.name}
                     </h3>
@@ -394,9 +464,9 @@ export function TreatmentsSection() {
                     </p>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row items-stretch gap-3 w-full">
+                  <div className="flex flex-col sm:flex-row items-stretch gap-4 w-full">
                     <Button
-                      type="button"
+                      href="/treatments/bpc-157"
                       variant="primary"
                       size="lg"
                       className="flex-1"
@@ -411,9 +481,10 @@ export function TreatmentsSection() {
                       Get started
                     </Button>
                     <Button
-                      type="button"
+                      href="/treatments/bpc-157"
                       variant="gradient"
                       size="lg"
+                      className="shrink-0"
                       iconRight={
                         <img
                           src="/images/figma/0ead6cc5287e427d.svg"
@@ -439,9 +510,9 @@ export function TreatmentsSection() {
       {/* Process: 4 Simple Steps (289:25773) */}
       <section
         id="how-it-works"
-        className="w-full bg-white py-20 md:py-32 xl:py-40"
+        className="w-full bg-white py-20 md:py-32 xl:py-40 overflow-hidden"
       >
-        <div className="mx-auto max-w-[1760px] px-5 md:px-10 xl:px-20 flex flex-col gap-12 md:gap-20">
+        <div className="mx-auto max-w-[1760px] px-5 md:px-10 xl:px-20 mb-12 md:mb-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="flex flex-col items-start gap-3 max-w-[751px]">
               <div className="inline-flex items-center gap-2 rounded-full bg-[#030405]/5 pl-3 pr-4 py-2 text-[15px] md:text-[16px] font-medium text-[#030405]">
@@ -473,237 +544,77 @@ export function TreatmentsSection() {
                 <button
                   type="button"
                   aria-label="Previous step"
-                  onClick={() =>
-                    scrollTrack(stepsScrollRef, "prev", setStepProgress)
-                  }
-                  className="flex h-12 w-12 items-center justify-center rounded-full bg-[#030405]/5 text-[#030405] hover:bg-[#030405]/10 transition-colors cursor-pointer"
+                  disabled={stepProgress <= 0.01}
+                  onClick={() => scrollSteps("prev")}
+                  className="group flex h-12 w-12 items-center justify-center rounded-full bg-[#030405]/5 text-[#030405] hover:bg-[#030405]/10 disabled:opacity-40 disabled:pointer-events-none transition-all duration-300 cursor-pointer"
                 >
-                  <ArrowLeft className="h-5 w-5" />
+                  <ArrowLeft className="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-0.5" />
                 </button>
                 <button
                   type="button"
                   aria-label="Next step"
-                  onClick={() =>
-                    scrollTrack(stepsScrollRef, "next", setStepProgress)
-                  }
-                  className="flex h-12 w-12 items-center justify-center rounded-full bg-[#030405] text-white hover:bg-[#1a1d21] transition-colors cursor-pointer"
+                  disabled={stepProgress >= 0.99}
+                  onClick={() => scrollSteps("next")}
+                  className="group flex h-12 w-12 items-center justify-center rounded-full bg-[#030405] text-white hover:bg-[#1a1d21] disabled:opacity-40 disabled:pointer-events-none transition-all duration-300 cursor-pointer"
                 >
-                  <ArrowRight className="h-5 w-5" />
+                  <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </button>
               </div>
             </div>
           </div>
+        </div>
 
-          {/* Horizontal Scrollable 4-Step Track */}
-          <div
-            ref={stepsScrollRef}
-            className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory no-scrollbar"
-          >
-            {/* Step 01 */}
-            <div className="w-[320px] sm:w-[460px] xl:w-[570px] shrink-0 snap-start flex flex-col gap-7">
+        {/* Swipeable 4-Step Track aligned with container left edge */}
+        <div
+          ref={stepsScrollRef}
+          {...stepsTrackProps}
+          className={`flex gap-6 overflow-x-auto pb-4 no-scrollbar touch-pan-x cursor-grab active:cursor-grabbing select-none [&_img]:pointer-events-none [&_img]:select-none pl-5 md:pl-10 xl:pl-[max(5rem,calc((100vw-1760px)/2+5rem))] pr-5 md:pr-10 xl:pr-[max(5rem,calc((100vw-1760px)/2+5rem))] ${
+            isStepsDragging ? "snap-none" : "snap-x snap-mandatory"
+          }`}
+        >
+          {[
+            {
+              img: "/images/steps/step-01.png",
+              title: "Pick the right test",
+              desc: "Compare our three annual blood test plans, then choose one and book your home visit online.",
+            },
+            {
+              img: "/images/steps/step-02.png",
+              title: "A nurse comes to you",
+              desc: "A nurse collects your blood sample at home. Our partner lab tests it and prepares results.",
+            },
+            {
+              img: "/images/steps/step-03.png",
+              title: "Real answers, not data",
+              desc: "Understand what your results mean, what each marker measures, and what to discuss with your doctor.",
+            },
+            {
+              img: "/images/steps/step-04.png",
+              title: "Your plan, delivered",
+              desc: "A doctor reviews your medical information. If they prescribe medication, our partner pharmacy delivers it direct",
+            },
+          ].map((step) => (
+            <div
+              key={step.title}
+              className="w-[320px] sm:w-[460px] xl:w-[570px] shrink-0 snap-start flex flex-col gap-8"
+            >
               <div className="relative h-[380px] sm:h-[416px] w-full overflow-hidden rounded-[24px] bg-[#eef3fc]">
                 <img
-                  src="/images/figma/70933b6e3b59b82b.png"
-                  alt="Pick the right blood test"
-                  className="h-full w-full object-cover"
+                  src={step.img}
+                  alt={step.title}
+                  className="h-full w-full object-cover object-center"
                 />
-                <div className="absolute left-5 top-5 flex gap-px">
-                  <span className="rounded-[12px] bg-white/15 backdrop-blur-md px-4 py-2 text-[16px] font-medium text-white">
-                    Step
-                  </span>
-                  <span className="rounded-[12px] bg-white/15 backdrop-blur-md px-4 py-2 text-[16px] font-medium text-white">
-                    01
-                  </span>
-                </div>
-                <div className="absolute inset-x-5 bottom-5 flex items-center justify-between gap-3 rounded-[20px] bg-black/25 backdrop-blur-xl p-4 sm:p-5 text-white">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] bg-white/15">
-                      <img
-                        src="/images/figma/3b2159171392217b.svg"
-                        alt=""
-                        className="h-6 w-6"
-                      />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-[18px] sm:text-[20px] font-medium truncate">
-                        Advanced package
-                      </p>
-                      <p className="text-[14px] sm:text-[15px] text-white/75 truncate">
-                        80+ biomarkers · yearly
-                      </p>
-                    </div>
-                  </div>
-                  <a
-                    href="#packages"
-                    className="shrink-0 rounded-full bg-white px-4 py-2.5 text-[14px] font-medium text-[#030405] hover:bg-white/90"
-                  >
-                    Book now
-                  </a>
-                </div>
               </div>
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-3">
                 <h3 className="text-[26px] md:text-[32px] font-medium leading-[1.2] text-[#030405]">
-                  Pick the right test
+                  {step.title}
                 </h3>
-                <p className="text-[17px] md:text-[20px] leading-[1.5] text-[#030405]/50">
-                  Compare our three annual blood test plans, then choose one and
-                  book your home visit online.
+                <p className="text-[17px] md:text-[20px] leading-[1.5] text-[#030405]/50 max-w-[523px]">
+                  {step.desc}
                 </p>
               </div>
             </div>
-
-            {/* Step 02 */}
-            <div className="w-[320px] sm:w-[460px] xl:w-[570px] shrink-0 snap-start flex flex-col gap-7">
-              <div className="relative h-[380px] sm:h-[416px] w-full overflow-hidden rounded-[24px] bg-[#eef3fc]">
-                <img
-                  src="/images/figma/e59b087fcbecab36.png"
-                  alt="Nurse home visit"
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60" />
-                <div className="absolute left-5 top-5 flex gap-px">
-                  <span className="rounded-[12px] bg-white/15 backdrop-blur-md px-4 py-2 text-[16px] font-medium text-white">
-                    Step
-                  </span>
-                  <span className="rounded-[12px] bg-white/15 backdrop-blur-md px-4 py-2 text-[16px] font-medium text-white">
-                    02
-                  </span>
-                </div>
-                <div className="absolute right-5 bottom-5 left-5 sm:left-auto sm:w-[330px] rounded-[20px] bg-black/35 backdrop-blur-xl p-4 text-white space-y-2.5">
-                  <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                    <span className="text-[16px] font-medium">Your visit</span>
-                    <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[12px] font-medium">
-                      Confirmed
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between text-[13px]">
-                    <span className="flex items-center gap-2">
-                      <span className="h-2 w-2 rounded-full bg-[#12b86b]" />
-                      Wed, 9 Dec
-                    </span>
-                    <span className="text-white/80">7:30 – 7:45 AM</span>
-                  </div>
-                  <div className="flex items-center justify-between text-[13px]">
-                    <span className="flex items-center gap-2">
-                      <span className="h-2 w-2 rounded-full bg-white/50" />
-                      Home · JLT, Dubai
-                    </span>
-                    <span className="text-white/80">Cluster D, Tower 2</span>
-                  </div>
-                </div>
-              </div>
-              <div className="flex flex-col gap-2">
-                <h3 className="text-[26px] md:text-[32px] font-medium leading-[1.2] text-[#030405]">
-                  A nurse comes to you
-                </h3>
-                <p className="text-[17px] md:text-[20px] leading-[1.5] text-[#030405]/50">
-                  A nurse collects your blood sample at home. Our partner lab
-                  tests it and prepares results.
-                </p>
-              </div>
-            </div>
-
-            {/* Step 03 */}
-            <div className="w-[320px] sm:w-[460px] xl:w-[570px] shrink-0 snap-start flex flex-col gap-7">
-              <div className="relative h-[380px] sm:h-[416px] w-full overflow-hidden rounded-[24px] bg-[#e3f6ec]">
-                <img
-                  src="/images/figma/58229547402d5b61.png"
-                  alt="Biomarker analysis"
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute left-5 top-5 flex gap-px">
-                  <span className="rounded-[12px] bg-white/15 backdrop-blur-md px-4 py-2 text-[16px] font-medium text-white">
-                    Step
-                  </span>
-                  <span className="rounded-[12px] bg-white/15 backdrop-blur-md px-4 py-2 text-[16px] font-medium text-white">
-                    03
-                  </span>
-                </div>
-                <div className="absolute inset-x-5 bottom-5 rounded-[20px] bg-black/30 backdrop-blur-xl p-4 text-white space-y-2">
-                  <div className="flex items-center gap-3 pb-1">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-white/15">
-                      <img
-                        src="/images/figma/0bf537ddf51b17a9.svg"
-                        alt=""
-                        className="h-5 w-5"
-                      />
-                    </div>
-                    <div>
-                      <p className="text-[17px] font-medium leading-tight">
-                        You&apos;re doing great!
-                      </p>
-                      <p className="text-[13px] text-white/75">
-                        5 in range · 2 to watch
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between rounded-[10px] bg-white/15 px-3 py-2 text-[13px]">
-                    <span>Total Cholesterol · 172 mg/dL</span>
-                    <span className="rounded-full bg-white/15 px-2 py-0.5 text-[11px]">
-                      In range
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between rounded-[10px] bg-white/15 px-3 py-2 text-[13px]">
-                    <span>Vitamin D · 22 ng/mL</span>
-                    <span className="rounded-full bg-white/15 px-2 py-0.5 text-[11px]">
-                      Watch
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div className="flex flex-col gap-2">
-                <h3 className="text-[26px] md:text-[32px] font-medium leading-[1.2] text-[#030405]">
-                  Real answers, not data
-                </h3>
-                <p className="text-[17px] md:text-[20px] leading-[1.5] text-[#030405]/50">
-                  Understand your results in plain language, with clear doctor
-                  notes and next steps.
-                </p>
-              </div>
-            </div>
-
-            {/* Step 04 */}
-            <div className="w-[320px] sm:w-[460px] xl:w-[570px] shrink-0 snap-start flex flex-col gap-7">
-              <div className="relative h-[380px] sm:h-[416px] w-full overflow-hidden rounded-[24px] bg-[#eef3fc]">
-                <img
-                  src="/images/figma/65cca149a01d782c.png"
-                  alt="Doctor follow-up and pharmacy delivery"
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-                <div className="absolute left-5 top-5 flex gap-px">
-                  <span className="rounded-[12px] bg-white/15 backdrop-blur-md px-4 py-2 text-[16px] font-medium text-white">
-                    Step
-                  </span>
-                  <span className="rounded-[12px] bg-white/15 backdrop-blur-md px-4 py-2 text-[16px] font-medium text-white">
-                    04
-                  </span>
-                </div>
-                <div className="absolute inset-x-5 bottom-5 rounded-[20px] bg-black/30 backdrop-blur-xl p-4 text-white flex items-center justify-between">
-                  <div>
-                    <p className="text-[17px] font-medium">
-                      Your personal plan
-                    </p>
-                    <p className="text-[13px] text-white/75">
-                      Doctor follow-up &amp; WhatsApp support
-                    </p>
-                  </div>
-                  <span className="rounded-full bg-[#12b86b] px-3 py-1 text-[12px] font-medium text-white">
-                    Active
-                  </span>
-                </div>
-              </div>
-              <div className="flex flex-col gap-2">
-                <h3 className="text-[26px] md:text-[32px] font-medium leading-[1.2] text-[#030405]">
-                  Ongoing doctor-led care
-                </h3>
-                <p className="text-[17px] md:text-[20px] leading-[1.5] text-[#030405]/50">
-                  Receive prescribed treatments at your door and re-test over
-                  time to track progress.
-                </p>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
     </>
@@ -711,154 +622,143 @@ export function TreatmentsSection() {
 }
 
 export function TestimonialsSection() {
-  const reviewsScrollRef = useRef<HTMLDivElement>(null);
-  const [reviewProgress, setReviewProgress] = useState(0);
-
-  const scrollTrack = (
-    ref: React.RefObject<HTMLDivElement | null>,
-    dir: "prev" | "next",
-    setProgress: (val: number) => void
-  ) => {
-    const el = ref.current;
-    if (!el) return;
-    const delta = dir === "next" ? 590 : -590;
-    el.scrollBy({ left: delta, behavior: "smooth" });
-    setTimeout(() => {
-      const max = el.scrollWidth - el.clientWidth;
-      if (max > 0) {
-        setProgress(Math.min(1, Math.max(0, el.scrollLeft / max)));
-      }
-    }, 350);
-  };
+  const {
+    ref: reviewsScrollRef,
+    progress: reviewProgress,
+    isDragging: isReviewsDragging,
+    scrollByCard: scrollReviews,
+    trackProps: reviewsTrackProps,
+  } = useHorizontalSlider(774);
 
   return (
-    <section className="w-full bg-white pb-20 md:pb-32 xl:pb-40">
-        <div className="mx-auto max-w-[1760px] px-5 md:px-10 xl:px-20 flex flex-col gap-12 md:gap-20">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="flex flex-col items-start gap-3 max-w-[751px]">
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#030405]/5 pl-3 pr-4 py-2 text-[15px] md:text-[16px] font-medium text-[#030405]">
-                <img
-                  src="/images/figma/257f86bd23fa1440.svg"
-                  alt=""
-                  className="h-5 w-5"
-                />
-                <span>Testimonials</span>
-              </div>
-              <h2 className="text-[36px] sm:text-[48px] xl:text-[64px] font-medium leading-[1.18] tracking-[-2px] text-[#030405]">
-                Results our members
-                <span className="block text-[#030405]/50">
-                  can actually feel.
-                </span>
-              </h2>
+    <section className="w-full bg-white pb-20 md:pb-32 xl:pb-40 overflow-hidden">
+      <div className="mx-auto max-w-[1760px] px-5 md:px-10 xl:px-20 mb-12 md:mb-20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="flex flex-col items-start gap-3 max-w-[751px]">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#030405]/5 pl-3 pr-4 py-2 text-[15px] md:text-[16px] font-medium text-[#030405]">
+              <img
+                src="/images/figma/257f86bd23fa1440.svg"
+                alt=""
+                className="h-5 w-5"
+              />
+              <span>Testimonials</span>
             </div>
-
-            <div className="flex items-center gap-4">
-              <div className="hidden sm:flex h-11 w-[140px] items-center rounded-full bg-[#030405]/5 px-4">
-                <div className="h-1.5 w-full rounded-full bg-[#d9d9d9] overflow-hidden">
-                  <div
-                    className="h-full bg-[#030405] rounded-full transition-all duration-300"
-                    style={{ width: `${30 + reviewProgress * 70}%` }}
-                  />
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  aria-label="Previous testimonial"
-                  onClick={() =>
-                    scrollTrack(reviewsScrollRef, "prev", setReviewProgress)
-                  }
-                  className="flex h-12 w-12 items-center justify-center rounded-full bg-[#030405]/5 text-[#030405] hover:bg-[#030405]/10 transition-colors cursor-pointer"
-                >
-                  <ArrowLeft className="h-5 w-5" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next testimonial"
-                  onClick={() =>
-                    scrollTrack(reviewsScrollRef, "next", setReviewProgress)
-                  }
-                  className="flex h-12 w-12 items-center justify-center rounded-full bg-[#030405] text-white hover:bg-[#1a1d21] transition-colors cursor-pointer"
-                >
-                  <ArrowRight className="h-5 w-5" />
-                </button>
-              </div>
-            </div>
+            <h2 className="text-[36px] sm:text-[48px] xl:text-[64px] font-medium leading-[1.18] tracking-[-2px] text-[#030405]">
+              Results our members
+              <span className="block text-[#030405]/50">
+                can actually feel.
+              </span>
+            </h2>
           </div>
 
-          <div
-            ref={reviewsScrollRef}
-            className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory no-scrollbar"
-          >
-            {TESTIMONIALS.map((t) => (
-              <div
-                key={t.name}
-                className="w-[330px] sm:w-[640px] lg:w-[750px] shrink-0 snap-start rounded-[24px] bg-[#f4f4f4] p-2 sm:p-2 grid grid-cols-1 sm:grid-cols-12 gap-5"
-              >
-                {/* Video/Portrait Thumbnail */}
-                <div className="sm:col-span-5 relative h-[280px] sm:h-[424px] overflow-hidden rounded-[20px]">
-                  <img
-                    src={t.image}
-                    alt={t.name}
-                    className="h-full w-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#030405]/90 via-transparent to-transparent" />
-                  <button
-                    type="button"
-                    aria-label={`Play story from ${t.name}`}
-                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 backdrop-blur-md text-white hover:bg-white/25 transition-colors cursor-pointer"
-                  >
-                    <Play className="h-5 w-5 fill-white" />
-                  </button>
-                  <div className="absolute inset-x-5 bottom-5 text-white">
-                    <p className="text-[18px] md:text-[20px] font-medium leading-[1.4]">
-                      {t.name}
-                    </p>
-                    <p className="text-[15px] md:text-[17px] text-white/75">
-                      {t.packageLabel}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Quote & Metrics */}
-                <div className="sm:col-span-7 flex flex-col justify-between p-4 sm:p-6">
-                  <div className="flex flex-col gap-6">
-                    <div className="flex items-center gap-1.5">
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <Star
-                          key={i}
-                          className="h-5 w-5 fill-[#fa762a] text-[#fa762a]"
-                        />
-                      ))}
-                    </div>
-                    <p className="text-[18px] md:text-[20px] font-medium leading-[1.5] text-[#030405]">
-                      {t.quote}
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-5 pt-6">
-                    <div>
-                      <p className="text-[28px] md:text-[32px] font-medium leading-[1.2] text-[#030405]">
-                        {t.stat1Value}
-                      </p>
-                      <p className="text-[14px] md:text-[16px] text-[#030405]/50 mt-1">
-                        {t.stat1Label}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-[28px] md:text-[32px] font-medium leading-[1.2] text-[#030405]">
-                        {t.stat2Value}
-                      </p>
-                      <p className="text-[14px] md:text-[16px] text-[#030405]/50 mt-1">
-                        {t.stat2Label}
-                      </p>
-                    </div>
-                  </div>
-                </div>
+          <div className="flex items-center gap-4">
+            <div className="hidden sm:flex h-11 w-[140px] items-center rounded-full bg-[#030405]/5 px-4">
+              <div className="h-1.5 w-full rounded-full bg-[#d9d9d9] overflow-hidden">
+                <div
+                  className="h-full bg-[#030405] rounded-full transition-all duration-300"
+                  style={{ width: `${30 + reviewProgress * 70}%` }}
+                />
               </div>
-            ))}
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                aria-label="Previous testimonial"
+                disabled={reviewProgress <= 0.01}
+                onClick={() => scrollReviews("prev")}
+                className="group flex h-12 w-12 items-center justify-center rounded-full bg-[#030405]/5 text-[#030405] hover:bg-[#030405]/10 disabled:opacity-40 disabled:pointer-events-none transition-all duration-300 cursor-pointer"
+              >
+                <ArrowLeft className="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-0.5" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next testimonial"
+                disabled={reviewProgress >= 0.99}
+                onClick={() => scrollReviews("next")}
+                className="group flex h-12 w-12 items-center justify-center rounded-full bg-[#030405] text-white hover:bg-[#1a1d21] disabled:opacity-40 disabled:pointer-events-none transition-all duration-300 cursor-pointer"
+              >
+                <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </button>
+            </div>
           </div>
         </div>
-      </section>
+      </div>
+
+      <div
+        ref={reviewsScrollRef}
+        {...reviewsTrackProps}
+        className={`flex gap-6 overflow-x-auto pb-4 no-scrollbar touch-pan-x cursor-grab active:cursor-grabbing select-none [&_img]:pointer-events-none [&_img]:select-none pl-5 md:pl-10 xl:pl-[max(5rem,calc((100vw-1760px)/2+5rem))] pr-5 md:pr-10 xl:pr-[max(5rem,calc((100vw-1760px)/2+5rem))] ${
+          isReviewsDragging ? "snap-none" : "snap-x snap-mandatory"
+        }`}
+      >
+          {TESTIMONIALS.map((t) => (
+            <div
+              key={t.name}
+              className="w-[330px] sm:w-[640px] lg:w-[750px] shrink-0 snap-start rounded-[24px] bg-[#f4f4f4] p-2 sm:p-2 grid grid-cols-1 sm:grid-cols-12 gap-5"
+            >
+              {/* Video/Portrait Thumbnail */}
+              <div className="sm:col-span-5 relative h-[280px] sm:h-[424px] overflow-hidden rounded-[20px]">
+                <img
+                  src={t.image}
+                  alt={t.name}
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#030405]/90 via-transparent to-transparent" />
+                <button
+                  type="button"
+                  aria-label={`Play story from ${t.name}`}
+                  className="group absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 backdrop-blur-md text-white hover:bg-white/25 transition-colors duration-300 cursor-pointer"
+                >
+                  <Play className="h-5 w-5 fill-white transition-transform duration-300 group-hover:scale-110" />
+                </button>
+                <div className="absolute inset-x-5 bottom-5 text-white">
+                  <p className="text-[18px] md:text-[20px] font-medium leading-[1.4]">
+                    {t.name}
+                  </p>
+                  <p className="text-[15px] md:text-[17px] text-white/75">
+                    {t.packageLabel}
+                  </p>
+                </div>
+              </div>
+
+              {/* Quote & Metrics */}
+              <div className="sm:col-span-7 flex flex-col justify-between p-4 sm:p-6">
+                <div className="flex flex-col gap-6">
+                  <div className="flex items-center gap-1.5">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className="h-5 w-5 fill-[#fa762a] text-[#fa762a]"
+                      />
+                    ))}
+                  </div>
+                  <p className="text-[18px] md:text-[20px] font-medium leading-[1.5] text-[#030405]">
+                    {t.quote}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-5 pt-6">
+                  <div>
+                    <p className="text-[28px] md:text-[32px] font-medium leading-[1.2] text-[#030405]">
+                      {t.stat1Value}
+                    </p>
+                    <p className="text-[14px] md:text-[16px] text-[#030405]/50 mt-1">
+                      {t.stat1Label}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[28px] md:text-[32px] font-medium leading-[1.2] text-[#030405]">
+                      {t.stat2Value}
+                    </p>
+                    <p className="text-[14px] md:text-[16px] text-[#030405]/50 mt-1">
+                      {t.stat2Label}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+      </div>
+    </section>
   );
 }

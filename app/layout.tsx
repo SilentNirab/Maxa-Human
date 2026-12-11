@@ -32,8 +32,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${interDisplay.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-white text-[#030405]">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${interDisplay.variable} h-full antialiased`}
+    >
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-white text-[#030405]"
+      >
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

@@ -10,6 +10,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Footer } from "./Footer";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -128,7 +129,7 @@ const BIOMARKER_CATEGORIES = [
     subtitle: "Spot early signs of heart disease risk.",
     count: "10 markers",
     icon: "/images/figma/6f9ba03959eb82e2.svg",
-    image: "/images/figma/d1153c35dd4bce60.png",
+    image: "/images/biomarkers/heart.jpg",
     tags: ["ApoB", "LDL", "HDL", "Triglycerides", "Lp(a)"],
   },
   {
@@ -136,7 +137,7 @@ const BIOMARKER_CATEGORIES = [
     subtitle: "Energy, mood, strength, and recovery.",
     count: "12 markers",
     icon: "/images/figma/6a726270c1af9a89.svg",
-    image: "/images/figma/63099f96fc68f2b7.png",
+    image: "/images/biomarkers/hormones.jpg",
     tags: ["Testosterone", "Estradiol", "Cortisol", "DHEA-S", "SHBG"],
   },
   {
@@ -144,7 +145,7 @@ const BIOMARKER_CATEGORIES = [
     subtitle: "How well your body turns food into fuel.",
     count: "14 markers",
     icon: "/images/figma/b3057d4da43dce7b.svg",
-    image: "/images/figma/6fe6f86ce5d7b01d.png",
+    image: "/images/biomarkers/metabolism.jpg",
     tags: ["Glucose", "HbA1c", "Insulin", "Uric acid"],
   },
   {
@@ -152,7 +153,7 @@ const BIOMARKER_CATEGORIES = [
     subtitle: "How your body clears toxins and filters fluid.",
     count: "14 markers",
     icon: "/images/figma/cd5ea801fa8bac92.svg",
-    image: "/images/figma/095ee6aa7b2ff9f5.png",
+    image: "/images/biomarkers/liver-kidney.jpg",
     tags: ["ALT", "AST", "GGT", "Creatinine", "eGFR"],
   },
   {
@@ -160,7 +161,7 @@ const BIOMARKER_CATEGORIES = [
     subtitle: "The gland that controls your pace.",
     count: "5 markers",
     icon: "/images/figma/074f4148d26d3cdb.svg",
-    image: "/images/figma/870477e4c2d2a5c0.png",
+    image: "/images/biomarkers/thyroid.jpg",
     tags: ["TSH", "Free T3", "Free T4", "TPO Antibodies"],
   },
   {
@@ -168,7 +169,7 @@ const BIOMARKER_CATEGORIES = [
     subtitle: "What keeps your cells and energy running.",
     count: "10 markers",
     icon: "/images/figma/fb9772619f92f974.svg",
-    image: "/images/figma/2fe1c8a25beeb89d.png",
+    image: "/images/biomarkers/vitamins.jpg",
     tags: ["Vitamin D", "B12", "Iron", "Ferritin", "Magnesium"],
   },
 ];
@@ -841,167 +842,7 @@ export function LearnFaqAndFooter() {
       </section>
 
       {/* Footer Section (289:26687) */}
-      <footer className="w-full bg-[#030405] text-white pt-16 md:pt-20 pb-12">
-        <div className="mx-auto max-w-[1760px] px-5 md:px-10 xl:px-20 flex flex-col gap-16 md:gap-20">
-          {/* CTA Banner */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-            <h2 className="text-[44px] sm:text-[64px] xl:text-[84px] font-medium leading-[1.1] tracking-[-0.035em]">
-              <span className="block text-white">Your health,</span>
-              <span className="block text-white/70">finally clear.</span>
-            </h2>
-            <div className="flex flex-wrap items-center gap-3">
-              <Button
-                href="#packages"
-                variant="white"
-                size="lg"
-                iconRight={
-                  <img
-                    src="/images/figma/0ead6cc5287e427d.svg"
-                    alt=""
-                    className="h-5 w-5"
-                  />
-                }
-              >
-                Book your blood test
-              </Button>
-              <Button
-                type="button"
-                variant="glass"
-                size="lg"
-                iconRight={
-                  <img
-                    src="/images/figma/e4b76628a07e4a68.svg"
-                    alt=""
-                    className="h-5 w-5"
-                  />
-                }
-              >
-                Chat on WhatsApp
-              </Button>
-            </div>
-          </div>
-
-          {/* Navigation Columns */}
-          <div className="border-t border-white/15 pt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
-            <div className="sm:col-span-2 lg:col-span-4 flex flex-col gap-10">
-              <div className="flex flex-col gap-5">
-                <img
-                  src="/images/figma/896d7cefd233d2ef.svg"
-                  alt="Maxa Human"
-                  width={97}
-                  height={40}
-                  className="h-10 w-auto self-start"
-                />
-                <p className="text-[17px] md:text-[18px] leading-[1.5] text-white/70 max-w-[380px]">
-                  Home blood tests, doctor-reviewed treatments and a personal
-                  health plan — across the UAE.
-                </p>
-              </div>
-              <img
-                src="/images/figma/8f9a3f93df503f2c.png"
-                alt="LegitScript Certified"
-                width={93}
-                height={100}
-                className="h-[92px] w-auto self-start object-contain"
-              />
-            </div>
-
-            <div className="lg:col-span-2 flex flex-col gap-3.5 text-[17px] md:text-[18px]">
-              <p className="font-medium text-white">Services</p>
-              <a
-                href="#packages"
-                className="text-white/70 hover:text-white transition-colors"
-              >
-                Blood tests
-              </a>
-              <a
-                href="#treatments"
-                className="text-white/70 hover:text-white transition-colors"
-              >
-                Peptide therapy
-              </a>
-              <span className="text-white/50">TRT (soon)</span>
-              <span className="text-white/50">Sexual health (soon)</span>
-            </div>
-
-            <div className="lg:col-span-2 flex flex-col gap-3.5 text-[17px] md:text-[18px]">
-              <p className="font-medium text-white">Learn</p>
-              <a
-                href="#biomarkers"
-                className="text-white/70 hover:text-white transition-colors"
-              >
-                Biomarker guide
-              </a>
-              <a
-                href="#treatments"
-                className="text-white/70 hover:text-white transition-colors"
-              >
-                Peptide library
-              </a>
-              <a
-                href="#health-score"
-                className="text-white/70 hover:text-white transition-colors"
-              >
-                Health Score
-              </a>
-              <a
-                href="#faq"
-                className="text-white/70 hover:text-white transition-colors"
-              >
-                FAQ
-              </a>
-            </div>
-
-            <div className="lg:col-span-2 flex flex-col gap-3.5 text-[17px] md:text-[18px]">
-              <p className="font-medium text-white">Company</p>
-              <a
-                href="#how-it-works"
-                className="text-white/70 hover:text-white transition-colors"
-              >
-                About us
-              </a>
-              <a
-                href="#how-it-works"
-                className="text-white/70 hover:text-white transition-colors"
-              >
-                Medical team
-              </a>
-              <span className="text-white/70">Careers</span>
-              <span className="text-white/70">Contact</span>
-            </div>
-
-            <div className="lg:col-span-2 flex flex-col gap-3.5 text-[17px] md:text-[18px]">
-              <p className="font-medium text-white">Contact</p>
-              <span className="text-white/70">WhatsApp</span>
-              <a
-                href="mailto:hello@maxahuman.com"
-                className="text-white/70 hover:text-white transition-colors"
-              >
-                hello@maxahuman.com
-              </a>
-              <span className="text-white/70">Dubai, UAE</span>
-            </div>
-          </div>
-
-          {/* Bottom Legal & Regulatory Bar */}
-          <div className="border-t border-white/15 pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[15px] md:text-[16px] text-white/70">
-            <p>© 2026 Maxa Human. UAE MOH Licence No. XXXXXX</p>
-            <div className="flex flex-wrap items-center gap-4">
-              <a href="#faq" className="hover:text-white transition-colors">
-                Privacy Policy
-              </a>
-              <span>·</span>
-              <a href="#faq" className="hover:text-white transition-colors">
-                Terms of Service
-              </a>
-              <span>·</span>
-              <a href="#faq" className="hover:text-white transition-colors">
-                Refund Policy
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

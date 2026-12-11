@@ -14,20 +14,22 @@ const FLOATING_CHECKS = [
 
 export function HeroSection() {
   return (
-    <section className="relative w-full overflow-hidden bg-[#030405] text-white pt-24 md:pt-28 pb-12 lg:pb-16 min-h-[820px] xl:min-h-[960px] flex flex-col justify-between">
-      {/* Background Photo & Clinical Navy/Black Gradients */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+    <section className="relative w-full overflow-hidden bg-[#061830] text-white pt-24 md:pt-28 pb-12 lg:pb-16 min-h-[820px] xl:min-h-[960px] 2xl:min-h-[1040px] flex flex-col justify-between">
+      {/* Background Photo (already includes Figma navy/black gradient) */}
+      <motion.div
+        initial={{ scale: 1.03, opacity: 0.9 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 1.1, ease: HERO_EASE }}
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
         <img
-          src="/images/hero-bg.jpg"
+          src="/images/hero-bg.webp"
           alt="At-home healthcare consultation"
           className="h-full w-full object-cover object-center"
         />
-        {/* Subtle left vignette for crisp headline contrast */}
-        <div className="absolute inset-y-0 left-0 w-full lg:w-[48%] bg-gradient-to-r from-[#030405]/75 via-[#030405]/30 to-transparent" />
-        {/* Top and right edge vignettes */}
-        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#030405]/70 to-transparent" />
-        <div className="absolute inset-y-0 right-0 w-36 bg-gradient-to-l from-[#030405]/60 to-transparent hidden xl:block" />
-      </div>
+        {/* Subtle top scrim for navbar legibility */}
+        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#030405]/35 to-transparent" />
+      </motion.div>
 
       {/* Main Hero Grid */}
       <div className="relative z-10 mx-auto w-full max-w-[1760px] px-5 md:px-10 xl:px-20 flex-1 flex flex-col justify-between gap-12 lg:gap-8">
@@ -97,23 +99,23 @@ export function HeroSection() {
           </div>
 
           {/* Right Column: Framed Clinical Card + Floating Checklist Pills */}
-          <div className="lg:col-span-6 relative flex justify-center lg:justify-end">
+          <div className="lg:col-span-6 relative flex justify-center lg:justify-end xl:pr-12">
             <motion.div
-              initial={{ opacity: 0, y: 24, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.18, ease: HERO_EASE }}
-              className="relative w-full max-w-[600px] xl:max-w-[645px]"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 0.15, ease: HERO_EASE }}
+              className="relative w-full max-w-[580px] xl:max-w-[645px]"
             >
               {/* Floating Checklist Pills overlapping left edge */}
-              <div className="hidden md:flex flex-col gap-1.5 items-start absolute -left-10 xl:-left-20 top-[52%] -translate-y-1/2 z-20">
+              <div className="hidden md:flex flex-col gap-1 items-start absolute -left-10 xl:-left-[91px] top-[48%] -translate-y-1/2 z-20">
                 {FLOATING_CHECKS.map((label, idx) => (
                   <motion.div
                     key={label}
-                    initial={{ opacity: 0, x: -16 }}
+                    initial={{ opacity: 0, x: -14 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{
                       duration: 0.55,
-                      delay: 0.36 + idx * 0.08,
+                      delay: 0.35 + idx * 0.08,
                       ease: HERO_EASE,
                     }}
                     className="inline-flex items-center gap-2 rounded-[12px] bg-white px-3 py-2 shadow-[0_8px_24px_rgba(3,4,5,0.16)]"
@@ -130,26 +132,33 @@ export function HeroSection() {
                 ))}
               </div>
 
-              {/* Framed Window Card */}
-              <div className="relative h-[480px] sm:h-[600px] xl:h-[740px] w-full overflow-hidden rounded-[24px] border-[6px] border-[#c0d7f3]/90 bg-transparent shadow-2xl">
+              {/* Framed Window Card (Figma 373:2570) */}
+              <div className="relative h-[480px] sm:h-[600px] xl:h-[760px] 2xl:h-[824px] w-full overflow-hidden rounded-[24px] bg-transparent shadow-2xl">
+                <img
+                  src="/images/hero-card-bg.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-fill"
+                />
+
                 {/* Top-left white notched badge */}
                 <div className="absolute left-0 top-0 z-10 inline-flex items-center gap-1.5 rounded-br-[22px] bg-white px-5 py-2">
                   <img
                     src="/images/figma/07cb25b0a36226fe.svg"
                     alt=""
-                    className="h-4 w-4 shrink-0"
+                    className="h-5 w-5 shrink-0"
                   />
                   <span className="text-[16px] md:text-[18px] font-medium leading-[1.5] text-[#030405]">
                     Testing &amp; Treatment
                   </span>
                 </div>
 
-                {/* Bottom frosted blue gradient caption */}
-                <div className="absolute inset-x-0 bottom-0 h-[260px] md:h-[295px] bg-gradient-to-t from-[#144681] via-[#144681]/75 to-transparent backdrop-blur-[12px] flex flex-col justify-end p-6 md:p-8">
+                {/* Bottom caption */}
+                <div className="relative z-10 flex h-full flex-col justify-end p-6 md:p-8 xl:px-[34px] xl:pb-[50px]">
                   <p className="text-[20px] md:text-[24px] font-medium leading-[1.3] tracking-[-0.5px] text-white">
                     Know your health. Know what&apos;s next.
                   </p>
-                  <p className="mt-2 max-w-[520px] text-[16px] md:text-[20px] leading-[1.5] text-white/75">
+                  <p className="mt-2 max-w-[520px] text-[16px] md:text-[20px] leading-[1.5] text-white/70">
                     Book a nurse visit, get your lab results, and explore
                     treatment options with a doctor.
                   </p>
@@ -183,32 +192,36 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.35, ease: HERO_EASE }}
-          className="flex items-center gap-5 pt-4 lg:pt-0"
+          className="flex items-center gap-[20px] pt-4 lg:pt-0"
         >
           <img
             src="/images/figma/19b12d036f477cfd.png"
             alt="LegitScript Certified"
             width={68}
             height={74}
-            className="h-[68px] w-auto shrink-0 object-contain"
+            className="h-[74px] w-[68px] shrink-0 object-cover"
           />
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-[6px] items-start">
             <p className="text-[16px] md:text-[18px] font-medium leading-[1.5] text-white">
               Your care, guided by UAE-licensed doctors
             </p>
-            <p className="text-[14px] md:text-[16px] leading-[1.5] text-white/70">
-              Licensed across the UAE •{" "}
-              <span className="font-medium text-white">
-                LegitScript Certified
-              </span>{" "}
-              • 2,000+ patients served{" "}
-              <a
-                href="#how-it-works"
-                className="underline underline-offset-4 text-white/90 hover:text-white ml-1"
-              >
-                Learn More
-              </a>
-            </p>
+            <div className="max-w-[399px] text-[14px] md:text-[16px] leading-[1.5]">
+              <p className="mb-0">
+                <span className="text-white/70">Licensed in all 50 states • </span>
+                <span className="font-medium text-white">
+                  LegitScript Certified
+                </span>
+              </p>
+              <p>
+                <span className="text-white/70">• 2,000+ patients served{"  "}</span>
+                <a
+                  href="#how-it-works"
+                  className="text-white underline underline-offset-4 hover:text-white/80 transition-colors"
+                >
+                  Learn More
+                </a>
+              </p>
+            </div>
           </div>
         </motion.div>
       </div>
