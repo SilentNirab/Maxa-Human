@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="906" height="2515" viewBox="0 0 906 2515" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Rectangle 15" filter="url(#filter0_f_0_57)">
+<path d="M100 100L776.011 100C776.011 100 855.239 731.078 696.673 1152.32C598.198 1413.93 317.447 1627.08 387.031 1889.72C471.058 2206.88 620.243 2099.41 806 2415H100V100Z" fill="url(#paint0_linear_0_57)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_57" x="0" y="-4.37099e-07" width="906" height="2515" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="50" result="effect1_foregroundBlur_0_57"/>
+</filter>
+<linearGradient id="paint0_linear_0_57" x1="806" y1="1257.5" x2="100" y2="1257.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0D376A" stop-opacity="0"/>
+<stop offset="1" stop-color="#030405"/>
+</linearGradient>
+</defs>
+</svg>

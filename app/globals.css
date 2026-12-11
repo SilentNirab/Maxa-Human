@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Surfaces */
+  --bg-white: #ffffff;
+  --bg-section: #f6f6f6;
+  --bg-card: #f4f4f4;
+  --bg-black: #030405;
+  --bg-chip: #030405;
+  --bg-overlay: #030405;
+  --bg-brand: #1259b0;
+  --bg-brand-tint: #eef3fc;
+  --bg-divider: #d9d9d9;
+  --bg-glass: rgba(255, 255, 255, 0.1);
+  --neutral-1000-black: #01070d;
+
+  /* Text */
+  --text-heading: #030405;
+  --text-body: #030405;
+  --text-muted: rgba(3, 4, 5, 0.5);
+  --text-white: #ffffff;
+  --text-white-body: rgba(255, 255, 255, 0.7);
+  --text-brand: #1259b0;
+
+  /* Borders */
+  --border-default: #030405;
+  --border-subtle: rgba(3, 4, 5, 0.1);
+  --border-on-dark: rgba(255, 255, 255, 0.16);
+  --border-brand: #1259b0;
+  --border-brand-accent: #1e66c8;
+
+  /* System Semantic Tokens */
+  --system-success: #12b86b;
+  --system-success-bg: #e3f6ec;
+  --system-danger: #d93d30;
+  --system-danger-bg: #fbe5e3;
+  --system-warning: #c7811f;
+  --system-warning-bg: #fbf0e0;
+  --system-rating: #fa762a;
+
+  /* Radii */
+  --radius-card: 24px;
+  --radius-card-lg: 32px;
+  --radius-pill: 9999px;
+  --radius-chip: 40px;
+  --radius-tile: 12px;
+
+  /* App Defaults */
+  --background: var(--bg-white);
+  --foreground: var(--text-heading);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand: var(--bg-brand);
+  --color-brand-tint: var(--bg-brand-tint);
+  --color-surface-section: var(--bg-section);
+  --color-surface-card: var(--bg-card);
+  --color-surface-black: var(--bg-black);
+  --color-muted: var(--text-muted);
+  --color-success: var(--system-success);
+  --color-success-bg: var(--system-success-bg);
+  --color-danger: var(--system-danger);
+  --color-danger-bg: var(--system-danger-bg);
+  --color-warning: var(--system-warning);
+  --color-warning-bg: var(--system-warning-bg);
+  --color-rating: var(--system-rating);
+  --font-sans: var(--font-inter), "Inter Display", "Inter", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-white);
+  color: var(--text-heading);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom utility for subtle glassmorphic surfaces */
+.glass-dark {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
